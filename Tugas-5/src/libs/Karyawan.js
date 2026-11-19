@@ -43,29 +43,47 @@ export const Register = (InputData) => {
 import { readFile, writeFile } from "fs/promises";
 
 // LOGIN
-export const Login = async (InputData) => {
-  const data = InputData.split(",");
 
-  const name = data[0];
-  const password = data[1];
+export const Login = (InputData) => {
+  return new Promise((resolve, reject) => {
+    const data = InputData.split(",");
 
-  const result = await readFile("./data.json", "utf8");
+    const name = data[0];
+    const password = data[1];
 
-  const employees = JSON.parse(result);
+    fs.readFile("./data.json", "utf8", (err, result) => {
+      if (err) {
+        reject(err);
+        return;
+      }
 
-  const employee = employees.find((item) => {
-    return item.name === name && item.password === password;
+      const employees = JSON.parse(result);
+
+      const employee = employees.find((item) => {
+        return item.name === name && item.password === password;
+      });
+
+      if (!employee) {
+        reject(new Error("Karyawan tidak ditemukan"));
+        return;
+      }
+
+      employee.isLogin = true;
+
+      fs.writeFile(
+        "./data.json",
+        JSON.stringify(employees, null, 2),
+        (err) => {
+          if (err) {
+            reject(err);
+            return;
+          }
+
+          resolve("Berhasil Login");
+        }
+      );
+    });
   });
-
-  if (!employee) {
-    console.log("karyawan tidak ditemukan");
-    return;
-  }
-
-  employee.isLogin = true;
-
-  await writeFile("./data.json", JSON.stringify(employees, null, 2));
-  console.log("Berhasil Login");
 };
 
 // Add Siswa
