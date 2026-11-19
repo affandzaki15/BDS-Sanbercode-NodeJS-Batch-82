@@ -1,0 +1,25 @@
+[
+  {
+    "name": "Aan",
+    "password": "123456",
+    "role": "admin",
+    "isLogin": false
+  },
+  {
+    "name": "leno",
+    "password": "123456",
+    "role": "admin",
+    "isLogin": true
+  },
+  {
+    "name": "suaib",
+    "password": "123456",
+    "role": "trainer",
+    "isLogin": false,
+    "students": [
+      {
+        "name": "Affan"
+      }
+    ]
+  }
+]
