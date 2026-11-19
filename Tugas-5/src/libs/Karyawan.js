@@ -44,6 +44,8 @@ import { readFile, writeFile } from "fs/promises";
 
 // LOGIN
 
+
+
 export const Login = (InputData) => {
   return new Promise((resolve, reject) => {
     const data = InputData.split(",");
@@ -71,15 +73,15 @@ export const Login = (InputData) => {
       employee.isLogin = true;
 
       fs.writeFile(
-        "./data.json",
-        JSON.stringify(employees, null, 2),
-        (err) => {
-          if (err) {
-            reject(err);
-            return;
-          }
+          "./data.json",
+          JSON.stringify(employees, null, 2),
+          (err) => {
+              if (err) {
+                  reject(err);
+                  return;
+                }
 
-          resolve("Berhasil Login");
+                console.log("Berhasil Login");
         }
       );
     });
