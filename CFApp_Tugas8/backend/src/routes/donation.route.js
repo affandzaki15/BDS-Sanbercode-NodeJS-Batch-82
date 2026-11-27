@@ -1,0 +1,9 @@
+import express from 'express';
+import { createDonation } from '../controllers/donation.controller.js';
+
+const router = express.Router();
+
+// POST /api/v1/donations
+router.post('/', createDonation);
+
+export default router;
