@@ -13,11 +13,11 @@ const currentFile = fileURLToPath(import.meta.url);
 const currentDir = path.dirname(currentFile);
 const uploadsDir = path.resolve(currentDir, '../uploads');
 
-// Middleware bawaan Express
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Agar file gambar di folder uploads dapat diakses
+
 app.use('/uploads', express.static(uploadsDir));
 
 // Route utama
@@ -33,7 +33,6 @@ app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/campaigns', campaignRoutes);
 app.use('/api/v1/donations', donationRoutes);
 
-// Handler 404 dan error harus diletakkan setelah semua route
 app.use(notFound);
 app.use(errorHandler);
 
