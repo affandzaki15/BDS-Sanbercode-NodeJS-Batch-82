@@ -1,6 +1,21 @@
-import mongoose from 'mongoose';
+import mongoose, { type Document, type Model, type Types } from 'mongoose';
 
-const campaignSchema = new mongoose.Schema({
+export type CampaignStatus = 'active' | 'completed' | 'canceled';
+
+export interface ICampaign {
+  creator: Types.ObjectId;
+  title: string;
+  description: string;
+  goal: number;
+  collected: number;
+  status: CampaignStatus;
+  image?: string;
+  endDate: Date;
+}
+
+export interface ICampaignDocument extends ICampaign, Document {}
+
+const campaignSchema = new mongoose.Schema<ICampaignDocument>({
   creator: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'User',
@@ -33,19 +48,18 @@ const campaignSchema = new mongoose.Schema({
     enum: ['active', 'completed', 'canceled'],
     default: 'active'
   },
-  image: {
-    type: String,
-    trim: true
-  },
+  image: { type: String, trim: true },
   endDate: {
     type: Date,
     required: [true, 'End date wajib diisi'],
     validate: {
-      validator: value => value instanceof Date && value.getTime() > Date.now(),
+      validator: (value: Date) => value instanceof Date && value.getTime() > Date.now(),
       message: 'End date harus berupa tanggal di masa depan'
     }
   }
 }, { timestamps: true });
 
-const Campaign = mongoose.model('Campaign', campaignSchema);
+const Campaign: Model<ICampaignDocument> =
+  mongoose.model<ICampaignDocument>('Campaign', campaignSchema);
+
 export default Campaign;

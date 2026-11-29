@@ -1,7 +1,7 @@
 import multer from 'multer';
-import path from 'path';
-import fs from 'fs';
-import { fileURLToPath } from 'url';
+import path from 'node:path';
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 const currentFile = fileURLToPath(import.meta.url);
 const currentDir = path.dirname(currentFile);
@@ -12,22 +12,16 @@ if (!fs.existsSync(uploadDir)) {
 }
 
 const storage = multer.diskStorage({
-  destination: (_req, _file, callback) => {
-    callback(null, uploadDir);
-  },
+  destination: (_req, _file, callback) => callback(null, uploadDir),
   filename: (_req, file, callback) => {
     const safeName = file.originalname.replace(/[^a-zA-Z0-9._-]/g, '_');
     callback(null, `${Date.now()}-${safeName}`);
   }
 });
 
-const fileFilter = (_req, file, callback) => {
+const fileFilter: multer.Options['fileFilter'] = (_req, file, callback) => {
   const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
-
-  if (allowedTypes.includes(file.mimetype)) {
-    return callback(null, true);
-  }
-
+  if (allowedTypes.includes(file.mimetype)) return callback(null, true);
   callback(new Error('Format gambar harus JPG, PNG, atau WEBP'));
 };
 
